@@ -183,6 +183,7 @@ function toggleAlarmSound(){
 }
 function testAlarmSound(){
  if(db.soundEnabled===false){toast('Activa el sonido para escuchar el aviso.');return;}
+ if(window.NativeRest){try{if(JSON.parse(window.NativeRest.status()).ready)window.NativeRest.previewSound();else toast('Activa las alarmas de Android primero.');}catch(e){toast('No se pudo reproducir el aviso.');}return;}
  unlockAlarmAudio();
  // AudioContext.resume is asynchronous in some browsers.
  if(alarmAudioContext){alarmAudioContext.resume().then(()=>playRestChime()).catch(()=>toast('El navegador bloqueó el sonido. Revisa el volumen.'));}

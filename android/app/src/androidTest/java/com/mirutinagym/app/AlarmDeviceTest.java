@@ -40,4 +40,17 @@ public class AlarmDeviceTest {
         AlarmScheduler.sync(context,"[]",false);SystemClock.sleep(3000);
         assertEquals(0,context.getSharedPreferences("native_rest_alarms",0).getLong("lastPlaybackStartedAt",0));
     }
+    @Test public void reachingZeroInVisibleAppDoesNotCancelSound() throws Exception {
+        long scheduled=System.currentTimeMillis()+1000;
+        context.getSharedPreferences("native_rest_alarms",0).edit().remove("lastPlaybackStartedAt").commit();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            AlarmScheduler.sync(context,"[{\"key\":\"visible-zero\",\"ends\":"+scheduled+",\"label\":\"Fin visible\"}]",true);
+            SystemClock.sleep(1400);
+            AlarmScheduler.sync(context,"[]",true);
+            assertTrue(context.getSharedPreferences("native_rest_alarms",0).getString("scheduled","{}").contains("visible-zero"));
+        });
+        long deadline=SystemClock.elapsedRealtime()+8000,played=0;
+        while(SystemClock.elapsedRealtime()<deadline){played=context.getSharedPreferences("native_rest_alarms",0).getLong("lastPlaybackStartedAt",0);if(played>=scheduled)break;SystemClock.sleep(100);}
+        assertTrue("Guardar el cero visual canceló el sonido nativo",played>=scheduled);
+    }
 }

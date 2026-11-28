@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: android-personal-app
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   apk:
     runs-on: ubuntu-24.04

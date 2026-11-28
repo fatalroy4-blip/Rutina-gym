@@ -66,7 +66,14 @@ public final class AlarmScheduler {
                     desired.put(key, new JSONObject().put("ends", ends).put("label", item.optString("label", "Descanso").substring(0, Math.min(120, item.optString("label", "Descanso").length()))));
                 }
                 Iterator<String> keys = previous.keys();
-                while (keys.hasNext()) { String key = keys.next(); if (!desired.has(key)) cancel(c, key); }
+                while (keys.hasNext()) {
+                    String key = keys.next(); if (desired.has(key)) continue;
+                    long ends = previous.getJSONObject(key).optLong("ends"); long now = System.currentTimeMillis();
+                    // The visible WebView can reach zero just before the OS receiver runs.
+                    // Keep an already-due alarm briefly so UI persistence cannot cancel its sound.
+                    if (sound && ready(c) && ends <= now && now - ends < 30000) desired.put(key, previous.getJSONObject(key));
+                    else cancel(c, key);
+                }
                 keys = desired.keys();
                 while (keys.hasNext()) {
                     String key = keys.next(); JSONObject item = desired.getJSONObject(key);
