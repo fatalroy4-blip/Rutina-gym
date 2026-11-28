@@ -23,6 +23,7 @@ jobs:
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
           gradle-version: '8.11.1'
+          cache-read-only: false
       - name: Prepare offline assets
         run: node scripts/prepare-android.mjs
       - name: Compile and check Android sources
@@ -55,3 +56,4 @@ jobs:
           else
             gh release create android-v1.0.0 Mi-Rutina-Gym.apk Mi-Rutina-Gym.apk.sha256 --target "$GITHUB_SHA" --title 'Mi Rutina Gym para Android 1.0.0' --notes 'App personal para Android 8 o posterior. Incluye rutinas sin conexión, máquinas Booty Builder confirmadas y alarma de descanso con el celular bloqueado. Permite notificaciones y alarmas al instalar. Usa el volumen de alarmas de Android. Exporta e importa tu progreso para pasarlo desde la web. APK de uso personal firmado con certificado de desarrollo.'
           fi
+
