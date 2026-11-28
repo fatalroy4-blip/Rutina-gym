@@ -1,4 +1,4 @@
-# Mi Rutina Gym para Android
+# Build para Android
 
 Aplicación personal Android 8 o posterior. La página y sus recursos se incluyen en el APK para uso sin conexión. YouTube necesita internet y abre en el navegador.
 
@@ -18,7 +18,7 @@ Los datos de la página y de la app se guardan por separado. Exporta un JSON en 
 
 Desde la raíz: `node scripts/prepare-android.mjs` y, con JDK 17, Android SDK 35 y Gradle 8.11.1, `gradle -p android assembleDebug lintDebug`. Las pruebas instrumentadas verifican el inicio del reproductor con la pantalla apagada y la cancelación al silenciar. La prueba en un emulador no sustituye probar el volumen y las restricciones del teléfono real.
 
-La compilación automática publica Mi-Rutina-Gym.apk en la versión android-v1.0.0 de GitHub únicamente después de compilar y pasar las pruebas. Es una compilación personal firmada con certificado de desarrollo. Para una futura distribución comercial o actualizaciones continuas deberá configurarse y conservarse una clave privada de firma estable.
+La compilación automática publica Build.apk en la versión android-v1.0.1 de GitHub únicamente después de compilar y pasar las pruebas. Es una compilación personal firmada con certificado de desarrollo. Para una futura distribución comercial o actualizaciones continuas deberá configurarse y conservarse una clave privada de firma estable.
 
 ## Fuentes técnicas
 

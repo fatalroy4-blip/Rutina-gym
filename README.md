@@ -1,4 +1,4 @@
-# Mi Rutina Gym · fotografías
+# Build · fotografías
 
 Abre index.html junto con la carpeta assets. No necesita instalación ni proceso de compilación.
 
@@ -22,6 +22,6 @@ Abre cualquier fotografía desde la rutina o el catálogo. Puedes pellizcar, arr
 
 ## App Android
 
-La página incluye el botón «Descargar app Android» y un icono de mancuerna verde. La app se llama Mi Rutina Gym y requiere Android 8 o posterior. Dentro de la app permite notificaciones y Alarmas y recordatorios; pulsa «Probar en 10 segundos» y bloquea el celular para comprobar el aviso. Usa el volumen de alarmas. El navegador por sí solo no garantiza avisos con la pantalla bloqueada.
+La página incluye el botón «Descargar app Android» y un icono de mancuerna verde. La app se llama Build y requiere Android 8 o posterior. Dentro de la app permite notificaciones y Alarmas y recordatorios; pulsa «Probar en 10 segundos» y bloquea el celular para comprobar el aviso. Usa el volumen de alarmas. El navegador por sí solo no garantiza avisos con la pantalla bloqueada.
 
 Se añadieron ocho máquinas Booty Builder confirmadas, con nueve opciones de ejercicio, al catálogo y a las alternativas compatibles. Las rutinas actuales y el almacenamiento v2 se conservan. Ver android/README.md para compilación, pruebas y detalles del funcionamiento nativo.
