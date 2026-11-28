@@ -11,6 +11,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   apk:
+    # Promoting the tested commit must not rebuild and replace the downloadable APK.
+    if: github.ref != 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
