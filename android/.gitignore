@@ -1,0 +1,5 @@
+.gradle/
+local.properties
+**/build/
+**/src/main/assets/web/
+**/src/main/res/raw/rest_alarm.wav

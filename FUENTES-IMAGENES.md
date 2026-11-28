@@ -42,3 +42,8 @@ Los 38 archivos fueron aportados por el usuario para sustituir las imágenes ant
 | 36 | Desplante búlgaro | [Imagen](assets/photos/seleccion-36-bulgarian.jpg) | Imagen seleccionada por el usuario. Modelo y ajustes del equipo de referencia; consulta el enlace de YouTube para la técnica. |
 | 37 | Remo agachado con polea baja | [Imagen](assets/photos/seleccion-37-bentrow.gif) | Imagen seleccionada por el usuario. Modelo y ajustes del equipo de referencia; consulta el enlace de YouTube para la técnica. |
 | 38 | Press francés con barra W | [Imagen](assets/photos/seleccion-38-trifrench.jpg) | Imagen seleccionada por el usuario. Modelo y ajustes del equipo de referencia; consulta el enlace de YouTube para la técnica. |
+
+
+## Máquinas Booty Builder confirmadas
+
+Se añadieron las máquinas marcadas por el usuario con los números 3, 4, 6, 7, 10, 15, 17 y 18 de su inventario. Ofrecen nueve ejercicios porque la Deadlift / Split Squat tiene dos variantes. Sus fotografías quedan pendientes; no se reutilizan imágenes de otro aparato como si fueran el modelo exacto. Catálogo del fabricante: https://bootybuilder.com/product-category/machines/

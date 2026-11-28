@@ -495,5 +495,25 @@
       "note": "Imagen seleccionada por el usuario. Modelo y ajustes del equipo de referencia; consulta el enlace de YouTube para la técnica."
     }
   },
-  "pending": []
+  "pending": [
+    "bbstandingabductor",
+    "bbdeadlift",
+    "bbsplitsquat",
+    "bbv4",
+    "bb3dabductor",
+    "bbbackextension",
+    "bbkickback",
+    "bbstandingadductor",
+    "bbreverselunge"
+  ],
+  "confirmedMachines": [
+    3,
+    4,
+    6,
+    7,
+    10,
+    15,
+    17,
+    18
+  ]
 }

@@ -1,0 +1,12 @@
+/* Native bridge only exists in the installed Android app. Browser timers stay unchanged. */
+function syncNativeAlarms(){
+ if(!window.NativeRest)return;
+ try{const alarms=Object.entries(db.exerciseRests||{}).filter(([,t])=>t.running&&t.ends>Date.now()).map(([key,t])=>{const [w,d,i]=key.split(':').map(Number);const item=entries(w,d)[i];return {key,ends:t.ends,label:item?EX[item.id].name:'Descanso'};});window.NativeRest.sync(JSON.stringify(alarms),db.soundEnabled!==false);}catch(error){console.warn('No se pudo sincronizar la alarma con Android.');}
+}
+function refreshNativeAlarmStatus(){
+ const bridge=window.NativeRest;if(!bridge)return;
+ document.getElementById('androidDownloadActions').classList.add('hidden');document.getElementById('nativeAlarmControls').classList.remove('hidden');
+ try{const status=JSON.parse(bridge.status()),node=document.getElementById('nativeAlarmStatus');node.classList.toggle('ready',status.ready);node.textContent=status.ready?'✓ Alarmas preparadas para sonar con el celular bloqueado.':!status.notifications?'Permite las notificaciones de Mi Rutina Gym.':!status.exact?'Activa «Alarmas y recordatorios» para avisar al terminar el descanso.':'Activa el canal de avisos de descanso en los ajustes de sonido.';document.getElementById('nativeAlarmTest').disabled=!status.ready;syncNativeAlarms();}catch(error){document.getElementById('nativeAlarmStatus').textContent='No se pudo comprobar el permiso de alarmas.';}
+}
+function setupNativeApp(){if(!window.NativeRest)return;document.getElementById('nativeAlarmSetup').addEventListener('click',()=>window.NativeRest.requestAccess());document.getElementById('nativeAlarmSettings').addEventListener('click',()=>window.NativeRest.openSoundSettings());document.getElementById('nativeAlarmTest').addEventListener('click',()=>{window.NativeRest.testAlarm();toast('Bloquea el celular: el aviso sonará dentro de 10 segundos.');});document.addEventListener('click',event=>{const link=event.target.closest('a');if(!link)return;try{const url=new URL(link.href,location.href);if(url.protocol==='https:'&&url.hostname!=='appassets.androidplatform.net'){event.preventDefault();window.NativeRest.openLink(url.href);}}catch(error){}});refreshNativeAlarmStatus();}
+window.addEventListener('nativealarmstatus',refreshNativeAlarmStatus);window.addEventListener('DOMContentLoaded',setupNativeApp);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshNativeAlarmStatus();});

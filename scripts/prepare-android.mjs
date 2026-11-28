@@ -1,0 +1,6 @@
+import fs from 'node:fs';import path from 'node:path';
+// Run from repository root. The app bundles exactly the same page and local images.
+const dir='android/app/src/main/assets/web';fs.mkdirSync(dir,{recursive:true});fs.copyFileSync('index.html',dir+'/index.html');fs.cpSync('assets',dir+'/assets',{recursive:true});
+const rate=44100,seconds=2.15,n=Math.floor(rate*seconds);const wav=Buffer.alloc(44+n*2);wav.write('RIFF',0);wav.writeUInt32LE(36+n*2,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(rate,24);wav.writeUInt32LE(rate*2,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(n*2,40);
+const beeps=[[0,880,.44],[.65,988,.44],[1.3,1175,.6]];for(let i=0;i<n;i++){let value=0;const t=i/rate;for(const [start,hz,duration]of beeps){const dt=t-start;if(dt>=0&&dt<duration){const envelope=Math.min(1,dt/.018,(duration-dt)/.085);value+=(Math.sin(2*Math.PI*hz*dt)*.55+Math.sin(2*Math.PI*hz*1.5*dt)*.12)*envelope;}}wav.writeInt16LE(Math.round(Math.max(-1,Math.min(1,value))*32767),44+i*2);}
+fs.mkdirSync('android/app/src/main/res/raw',{recursive:true});fs.writeFileSync('android/app/src/main/res/raw/rest_alarm.wav',wav);console.log('Web assets and 3-beep alarm prepared.');
