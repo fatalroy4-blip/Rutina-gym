@@ -19,7 +19,7 @@ public final class MainActivity extends Activity {
     private static final int NOTIFICATION_PERMISSION = 80, OPEN_BACKUP = 81, SAVE_BACKUP = 82;
     private WebView web; private ValueCallback<Uri[]> chooser; private String backupToSave;
     @Override public void onCreate(Bundle state) {
-        super.onCreate(state); AlarmScheduler.channels(this);
+        super.onCreate(state); setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC); AlarmScheduler.channels(this);
         web = new WebView(this); web.setBackgroundColor(Color.rgb(8,15,22)); setContentView(web);
         web.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= 30) { android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()); v.setPadding(bars.left,bars.top,bars.right,bars.bottom); }

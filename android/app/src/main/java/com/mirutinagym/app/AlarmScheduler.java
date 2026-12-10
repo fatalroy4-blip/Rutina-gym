@@ -17,8 +17,8 @@ public final class AlarmScheduler {
     static void channels(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         NotificationChannel channel = new NotificationChannel(CHANNEL, "Fin del descanso", NotificationManager.IMPORTANCE_HIGH);
-        channel.setDescription("Aviso del cronómetro de descanso; el sonido usa el volumen de alarmas.");
-        // Playback is handled by a short media-playback service to use Android's alarm volume.
+        channel.setDescription("Aviso del cronómetro de descanso; el sonido usa el volumen multimedia.");
+        // Playback is handled by a short media-playback service to use Android's media volume.
         channel.setSound(null, null);
         channel.enableVibration(true);
         channel.setVibrationPattern(new long[]{0, 180, 100, 180});

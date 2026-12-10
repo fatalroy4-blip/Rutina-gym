@@ -53,8 +53,8 @@ jobs:
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk Build.apk
           sha256sum Build.apk > Build.apk.sha256
-          if gh release view android-v1.0.1 > /dev/null 2>&1; then
-            gh release upload android-v1.0.1 Build.apk Build.apk.sha256 --clobber
+          if gh release view android-v1.0.2 > /dev/null 2>&1; then
+            gh release upload android-v1.0.2 Build.apk Build.apk.sha256 --clobber
           else
-            gh release create android-v1.0.1 Build.apk Build.apk.sha256 --target "$GITHUB_SHA" --title 'Build para Android 1.0.1' --notes 'App personal para Android 8 o posterior. Incluye rutinas sin conexión, máquinas Booty Builder confirmadas y alarma de descanso con el celular bloqueado. Permite notificaciones y alarmas al instalar. Usa el volumen de alarmas de Android. Exporta e importa tu progreso para pasarlo desde la web. APK de uso personal firmado con certificado de desarrollo.'
+            gh release create android-v1.0.2 Build.apk Build.apk.sha256 --target "$GITHUB_SHA" --title 'Build para Android 1.0.2' --notes 'App personal para Android 8 o posterior. Incluye rutinas sin conexión, máquinas Booty Builder confirmadas y alarma de descanso con el celular bloqueado. Permite notificaciones y alarmas al instalar. Usa el volumen multimedia de Android. Exporta e importa tu progreso para pasarlo desde la web. APK de uso personal firmado con certificado de desarrollo.'
           fi

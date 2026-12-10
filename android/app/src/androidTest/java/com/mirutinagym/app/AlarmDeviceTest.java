@@ -22,6 +22,10 @@ public class AlarmDeviceTest {
         AlarmScheduler.channels(context);AlarmScheduler.sync(context,"[]",false);assertTrue(AlarmScheduler.ready(context));
     }
     @After public void cleanup() throws Exception { AlarmScheduler.sync(context,"[]",false);device.wakeUp(); }
+    @Test public void usesMediaRoutingForHeadphones() {
+        assertEquals(android.media.AudioAttributes.USAGE_MEDIA, AlarmSoundService.playbackAttributes().getUsage());
+        assertEquals(android.media.AudioManager.STREAM_MUSIC, AlarmSoundService.playbackAttributes().getVolumeControlStream());
+    }
     @Test public void alarmStartsPlaybackWithScreenOff() throws Exception {
         long scheduled=System.currentTimeMillis()+7000;
         context.getSharedPreferences("native_rest_alarms",0).edit().remove("lastPlaybackStartedAt").commit();

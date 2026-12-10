@@ -17,7 +17,7 @@ public final class AlarmSoundService extends Service {
         wakeLock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "MiRutina:RestChime"); wakeLock.acquire(10000);
         try {
             player = new MediaPlayer();
-            player.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+            player.setAudioAttributes(playbackAttributes());
             android.content.res.AssetFileDescriptor afd = getResources().openRawResourceFd(R.raw.rest_alarm);
             player.setDataSource(afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength()); afd.close();
             player.setOnCompletionListener(p -> finish()); player.setOnErrorListener((p,w,e) -> { finish(); return true; });
@@ -27,6 +27,7 @@ public final class AlarmSoundService extends Service {
         handler.postDelayed(this::finish, 8000);
         return START_NOT_STICKY;
     }
+    static AudioAttributes playbackAttributes() { return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build(); }
     private void finish() { release(); stopForeground(STOP_FOREGROUND_DETACH); stopSelf(); }
     private void release() { handler.removeCallbacksAndMessages(null); if (player != null) { player.release(); player = null; } if (wakeLock != null && wakeLock.isHeld()) wakeLock.release(); wakeLock = null; }
     @Override public void onDestroy() { release(); super.onDestroy(); }
